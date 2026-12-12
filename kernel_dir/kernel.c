@@ -10,6 +10,8 @@ void init_screens(void) {
     printk_err("This is an error message.\n");
     ft_printf("\nTest: %d\n", 42);
     ft_printf("String test: %s\n", "Hello from screen 1");
+    ft_printf("\n");
+    gdt_print();
     
     /* ÉCRAN 1 - Logs système */
     screen_switch(1);
@@ -41,6 +43,7 @@ void init_screens(void) {
 
 void main(void) {
     /* Initialisation */
+    gdt_init();          /* KFS-2 : on installe notre GDT en tout premier */
     screen_clear();
     keyboard_init();
     
